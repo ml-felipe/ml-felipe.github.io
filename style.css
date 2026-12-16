@@ -13,7 +13,7 @@
   color-scheme: dark;
   --base: #000;
   --bright: #fff;
-  --quiet: #b6b6b6;
+  --accent: #82cfff;
   --rule: #383838;
   --pad: clamp(24px, 4.6vw, 74px);
   --mono: Plex, monospace;
@@ -46,10 +46,10 @@ a {
 }
 a:hover,
 summary:hover {
-  color: var(--bright);
+  color: var(--accent);
 }
 :focus-visible {
-  outline: 2px solid var(--bright);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .skip {
@@ -84,7 +84,7 @@ header {
   gap: 14px;
 }
 .brand span {
-  color: var(--bright);
+  color: var(--accent);
   font: 600 19px var(--mono);
   letter-spacing: -0.08em;
 }
@@ -116,13 +116,13 @@ main {
   width: 6ch;
 }
 .prompt {
-  color: #ddd;
+  color: var(--bright);
   font-size: 16px;
 }
 .prompt:before,
 h2:before {
   content: "~/ $ ";
-  color: var(--bright);
+  color: var(--accent);
   font: inherit;
 }
 .prompt:after {
@@ -132,7 +132,7 @@ h2:before {
   height: 1.04em;
   margin-left: 7px;
   vertical-align: -0.15em;
-  background: var(--bright);
+  background: var(--accent);
 }
 h1 {
   font-family: Inter, sans-serif;
@@ -145,7 +145,7 @@ h1 {
 .lead {
   max-width: 49ch;
 
-  color: #ddd;
+  color: var(--bright);
   font-size: clamp(16px, 1.22vw, 18px);
 }
 .actions {
@@ -157,14 +157,14 @@ h1 {
 }
 .intro .actions a {
   text-align: center;
-  border: 1px solid #999;
+  border: 1px solid var(--accent);
   padding: 10px 0;
   width: 112px;
-  color: white;
+  color: var(--accent);
 }
 .intro .actions a:is(:hover, :focus-visible),
 summary:is(:hover, :focus-visible) {
-  background: white;
+  background: var(--accent);
   color: black;
 }
 .wrap,
@@ -204,24 +204,25 @@ summary:after {
   content: "[+]";
   text-align: center;
   font: 15px var(--mono);
-  color: var(--bright);
+  color: var(--accent);
 }
 [open] summary:after {
   content: "[-]";
 }
 .branch:before {
   content: "├─";
-  color: var(--quiet);
+  color: var(--accent);
 }
 .project:last-child .branch:before {
   content: "└─";
 }
-summary:is(:hover, :focus-visible) :is(.stack, .branch:before),
+summary:is(:hover, :focus-visible) .stack,
+summary:is(:hover, :focus-visible) .branch:before,
 summary:is(:hover, :focus-visible):after {
   color: inherit;
 }
 .stack {
-  color: var(--quiet);
+  color: var(--accent);
   letter-spacing: 0;
   font-size: 13px;
 }
@@ -231,12 +232,12 @@ summary:is(:hover, :focus-visible):after {
 }
 .description p,
 .bio p {
-  color: #ddd;
+  color: var(--bright);
   margin-bottom: 16px;
 }
 .description a {
   display: inline-block;
-  color: var(--bright);
+  color: var(--accent);
   margin-right: 24px;
   padding: 7px 0;
 }
@@ -272,7 +273,7 @@ figure {
   margin-top: 12px;
 }
 button {
-  color: inherit;
+  color: var(--accent);
   background: transparent;
   border: 1px solid;
   cursor: pointer;
@@ -281,7 +282,7 @@ button {
   height: 40px;
 }
 button:enabled:hover {
-  background: var(--bright);
+  background: var(--accent);
   color: var(--base);
 }
 button:disabled {
@@ -318,7 +319,7 @@ footer h2 {
 }
 .address {
   font: clamp(14px, 1.45vw, 19px) var(--mono);
-  color: var(--bright);
+  color: var(--accent);
 }
 @media (max-width: 950px) {
   .intro {
@@ -409,7 +410,7 @@ footer h2 {
 .description a {
   text-decoration: underline;
   text-underline-offset: 4px;
-  color: white;
+  color: var(--accent);
 }
 .bio a:hover,
 .description a:hover {
@@ -428,7 +429,7 @@ dt {
   margin-top: 16px;
 }
 dd {
-  color: #ccc;
+  color: var(--bright);
   margin: 4px 0;
 }
 @media (min-width: 741px) and (max-width: 950px) {
@@ -469,7 +470,7 @@ header {
 }
 #path {
   margin-left: 0.5ch;
-  color: var(--quiet);
+  color: var(--accent);
 }
 
 #work {
@@ -481,7 +482,7 @@ header {
   top: 0;
   width: 9px;
   height: 1.15em;
-  background: white;
+  background: var(--accent);
   transform: translateY(-50%);
   opacity: 0;
   pointer-events: none;
@@ -510,7 +511,7 @@ html[data-motion] .prompt::after {
 }
 html[data-motion] {
   .intro .actions a {
-    background-image: linear-gradient(white, white);
+    background-image: linear-gradient(var(--accent), var(--accent));
     background-size: 0 100%;
     background-repeat: no-repeat;
     transition:
@@ -562,7 +563,7 @@ html:has(#welcome[open]) {
 .window {
   display: block;
   width: min(100%, 660px);
-  border: 1px solid #626262;
+  border: 1px solid var(--accent);
   border-radius: 4px;
 }
 .titlebar,
@@ -572,13 +573,23 @@ html:has(#welcome[open]) {
 .cover small {
   display: block;
 }
+.titlebar,
+.command,
+.status,
+footer a {
+  color: var(--accent);
+}
+::selection {
+  background: var(--accent);
+  color: var(--base);
+}
 .titlebar {
   padding: 14px 6%;
   border-bottom: 1px solid var(--rule);
 }
 .cover {
   padding: 7%;
-  color: #ccc;
+  color: var(--bright);
 }
 .cover strong {
   color: white;
@@ -593,14 +604,14 @@ html:has(#welcome[open]) {
   display: inline-block;
   width: 9px;
   height: 16px;
-  background: white;
+  background: var(--accent);
   vertical-align: -2px;
   margin-left: 6px;
 }
 .open-label {
   margin: 30px 0 12px;
   color: black;
-  background: white;
+  background: var(--accent);
   width: fit-content;
   padding: 12px 20px;
   font-weight: bold;
@@ -609,7 +620,7 @@ html:has(#welcome[open]) {
   margin-left: 24px;
 }
 #enter:focus-visible .open-label {
-  outline: 1px solid white;
+  outline: 1px solid var(--accent);
   outline-offset: 4px;
 }
 .cover small {
@@ -652,7 +663,7 @@ summary small {
     14px/1.55 Inter,
     sans-serif;
   letter-spacing: 0;
-  color: #c9c9c9;
+  color: var(--bright);
   margin-top: 5px;
 }
 summary:is(:hover, :focus-visible) small {

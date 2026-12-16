@@ -1,4 +1,8 @@
 // Explanatory models of the projects. Timings are illustrative.
+const ice = getComputedStyle(document.documentElement)
+  .getPropertyValue("--accent")
+  .trim();
+
 function label(ctx, text, x, y, colour = "#fff") {
   ctx.fillStyle = colour;
   ctx.font = "24px monospace";
@@ -8,7 +12,7 @@ function label(ctx, text, x, y, colour = "#fff") {
 
 function display(ctx, progress) {
   const rows = Math.floor(progress * 240);
-  ctx.strokeStyle = "#666";
+  ctx.strokeStyle = ice;
   ctx.strokeRect(232, 24, 256, 192);
   ctx.save();
   ctx.translate(232, 24);
@@ -16,7 +20,7 @@ function display(ctx, progress) {
   ctx.beginPath();
   ctx.rect(0, 0, 320, rows);
   ctx.clip();
-  ctx.fillStyle = "#333";
+  ctx.fillStyle = "#0a2335";
   ctx.fillRect(0, 0, 320, 240);
   ctx.fillStyle = "#fff";
   ctx.beginPath();
@@ -26,26 +30,27 @@ function display(ctx, progress) {
     const y = Math.floor(
       128 + Math.sin(x * 0.036) * 22 + Math.cos(x * 0.09) * 6,
     );
-    ctx.fillStyle = "#999";
+    ctx.fillStyle = ice;
     ctx.fillRect(x, y, 2, 240 - y);
-    ctx.fillStyle = "#101010";
+    ctx.fillStyle = "#164363";
     ctx.fillRect(x, 167 + Math.round(Math.cos(x * 0.028) * 19), 2, 95);
   }
   ctx.restore();
-  ctx.fillStyle = "#eee";
+  ctx.fillStyle = ice;
   ctx.fillRect(232, 24 + rows * 0.8, 256, 2);
   return rows + " / 240 rows · " + rows * 640 + " bytes";
 }
 
 function fifo(ctx, progress) {
+  ctx.lineWidth = 2;
   const step = Math.floor(progress * 9);
   const items = "ABCD".slice(Math.max(0, step - 5), Math.min(4, step));
   for (let i = 0; i < 4; i++) {
     const x = 112 + i * 128;
-    ctx.strokeStyle = "#888";
+    ctx.strokeStyle = ice;
     ctx.strokeRect(x, 45, 110, 94);
     if (items[i]) {
-      ctx.fillStyle = "#eee";
+      ctx.fillStyle = ice;
       ctx.fillRect(x, 45, 110, 94);
       label(ctx, items[i], x + 55, 101, "black");
     }
@@ -69,10 +74,10 @@ function zeos(ctx, progress) {
   states[step].forEach((state, i) => {
     const x = 36 + i * 220;
     const active = state === "running";
-    ctx.fillStyle = active ? "#fff" : "#222";
+    ctx.fillStyle = active ? ice : "#102535";
     ctx.fillRect(x, 46, 204, 138);
     label(ctx, "PID " + (i + 1), x + 102, 101, active ? "#000" : "#fff");
-    label(ctx, state, x + 102, 144, active ? "#000" : "#ccc");
+    label(ctx, state, x + 102, 144, active ? "#000" : "#fff");
   });
   return [
     "PID 1 has the CPU",
@@ -99,8 +104,9 @@ function planner(ctx, progress) {
   ]) {
     const [x, y] = nodes[a],
       [u, v] = nodes[b];
-    ctx.strokeStyle = step >= visit ? "white" : "#555";
-    ctx.lineWidth = step >= visit ? 4 : 1;
+    const current = step >= visit && (visit > 2 || step < 3);
+    ctx.strokeStyle = current ? ice : "#516573";
+    ctx.lineWidth = current ? 5 : 2;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(u, v);
@@ -108,7 +114,12 @@ function planner(ctx, progress) {
     label(ctx, "€" + cost, (x + u) / 2, (y + v) / 2 + (visit < 3 ? -12 : 30));
   }
   nodes.forEach(([x, y], i) => {
-    ctx.fillStyle = "#fff";
+    const onRoute =
+      i === 0 ||
+      (i === 1 && (step === 1 || step === 2)) ||
+      (i === 2 && step >= 3) ||
+      (i === 3 && (step === 2 || step === 4));
+    ctx.fillStyle = onRoute ? ice : "#fff";
     ctx.beginPath();
     ctx.arc(x, y, 26, 0, Math.PI * 2);
     ctx.fill();

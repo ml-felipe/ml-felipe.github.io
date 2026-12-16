@@ -47,7 +47,7 @@ function render(next, replay = false) {
     draw(start);
   }
   for (let firstRow = 0; firstRow < plot.height; firstRow += rows) {
-    const worker = new Worker("render.js?v=5");
+    const worker = new Worker("render.js?v=6");
     workers.push(worker);
     worker.onmessage = ({ data }) => {
       worker.terminate();
