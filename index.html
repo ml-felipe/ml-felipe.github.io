@@ -3,10 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Felipe Martínez Lassalle — Systems &amp; embedded software</title>
+    <title>Felipe Martínez Lassalle · Systems &amp; embedded software</title>
     <meta
       name="description"
-      content="Computer engineering student at UPC Barcelona. Explore a parallel renderer, a Raspberry Pi display driver and SystemVerilog verification work."
+      content="Felipe Martínez Lassalle, Barcelona. C and C++ projects in embedded systems, computer architecture and parallel computing."
+    />
+    <meta name="theme-color" content="#090a15" />
+    <meta
+      property="og:image"
+      content="https://ml-felipe.github.io/assets/rooftops.webp"
     />
     <link
       rel="preload"
@@ -22,96 +27,48 @@
     <a class="skip" href="#work">Skip to projects</a>
     <header>
       <a class="brand" href="#top" aria-label="Felipe Martínez Lassalle, home"
-        ><canvas id="dog" width="30" height="22" aria-hidden="true"></canvas
+        ><canvas id="cat" width="19" height="15" aria-hidden="true"></canvas
         >ml-felipe</a
       >
       <nav>
         <a href="#work">Projects</a><a href="#about">About</a
-        ><a href="https://github.com/ml-felipe">GitHub ↗</a>
+        ><a href="#contact">Contact</a>
       </nav>
     </header>
     <main>
       <section class="hero">
         <div class="intro">
-          <p class="location">Barcelona, Spain</p>
-          <h1>Felipe<br />Martínez<br />Lassalle</h1>
+          <p class="meta">Barcelona, Spain</p>
+          <h1>Felipe<br />Martínez<br /><span>Lassalle</span></h1>
           <p class="lead">
-            I study computer engineering at UPC and write C and C++. I’m looking
-            for graduate roles in
-            <strong>systems and embedded software.</strong>
+            I write C and C++ for embedded systems and parallel computing. I’m
+            looking for a role in systems or embedded software.
           </p>
-          <a class="cta" href="#work">See my work <span>↓</span></a>
+          <div class="actions">
+            <a class="cta" href="mailto:f.martinezlassalle@proton.me"
+              >Email me ↗</a
+            ><a href="https://www.linkedin.com/in/f-martinez-lassalle/"
+              >LinkedIn ↗</a
+            ><a href="https://github.com/ml-felipe">GitHub ↗</a>
+          </div>
         </div>
-        <figure id="explorer">
-          <div class="screen">
-            <img
-              src="assets/spiral.webp"
-              alt="A spiral of the Mandelbrot set rendered in electric blue, ink and orange."
-            /><canvas id="plot" aria-hidden="true"></canvas>
-          </div>
-          <figcaption>
-            <a href="#mandelbrot">Mandelbrot set ↓</a>
-            <div class="controls" hidden>
-              <button id="out" aria-label="Zoom out">−</button
-              ><output aria-live="polite">1×</output
-              ><button id="in" aria-label="Zoom in">+</button
-              ><button id="reset" aria-label="Reset zoom">↺</button>
-            </div>
-          </figcaption>
-        </figure>
       </section>
-      <section id="work">
+      <section class="wrap" id="work">
         <h2>Selected projects</h2>
-        <p class="context">
-          Three projects from my coursework at UPC, with source code and tests.
-        </p>
-        <article id="mandelbrot">
-          <div>
-            <p class="meta">C++17 / OpenMP</p>
-            <h3>Splitting the Mandelbrot set across threads</h3>
-          </div>
-          <div>
-            <p>
-              A 35-column image split into blocks of 16 leaves three columns at
-              the end. The original loop could write past that edge. Clipping
-              the final block and using a fixed block size brought all 162 test
-              cases into agreement with a single-threaded reference.
-            </p>
-            <details>
-              <summary>How the fix was tested</summary>
-              <p>
-                The tests compare every pixel and histogram bin. The matrix
-                covers three scheduling strategies, three grid sizes, six thread
-                counts and three iteration limits.
-              </p>
-              <p>
-                The zoom controls above run a separate JavaScript renderer in a
-                browser worker. The linked UPC coursework adapts a renderer by
-                Wilkinson and Allen.
-              </p>
-              <a
-                href="https://github.com/ml-felipe/openmp-mandelbrot/blob/main/tests/check.cpp"
-                >Read the test ↗</a
-              >
-            </details>
-            <a href="https://github.com/ml-felipe/openmp-mandelbrot"
-              >View C++ source ↗</a
-            >
-          </div>
-        </article>
         <article id="display">
           <div>
             <p class="meta">C / Raspberry Pi / SPI</p>
-            <h3>Putting a rabbit on a 240 × 320 display</h3>
+            <h3>TFT display driver</h3>
           </div>
           <div>
             <p>
-              The driver decodes a BMP image, converts the pixels to RGB565 and
-              sends them over SPI. A local copy of the screen lets the program
-              redraw areas without reading pixels back from the display.
+              How do you change a background colour when you can’t read pixels
+              back from the screen? For this Raspberry Pi driver, I keep a copy
+              of the 240 × 320 display in memory. That costs 150 KiB and lets me
+              swap two colours before sending the screen back over SPI.
             </p>
             <details>
-              <summary>Watch the original hardware demo</summary>
+              <summary>Watch the hardware demo</summary>
               <video
                 controls
                 playsinline
@@ -121,9 +78,9 @@
                 aria-label="A Raspberry Pi draws a rabbit photograph on the TFT display"
               ></video>
               <p>
-                The recording predates the latest fixes. Host tests use a mock
-                SPI interface to check byte order and verify that out-of-bounds
-                requests send no data.
+                This is an early recording of the driver drawing a bitmap. The
+                current tests use a mock SPI interface to check byte order and
+                catch invalid drawing requests without a Pi connected.
               </p>
               <a
                 href="https://github.com/ml-felipe/tftProto_SPIdriver/blob/main/tests/test_driver.c"
@@ -131,61 +88,132 @@
               >
             </details>
             <a href="https://github.com/ml-felipe/tftProto_SPIdriver"
-              >View driver source ↗</a
+              >View source ↗</a
             >
           </div>
         </article>
         <article id="fifo">
           <div>
             <p class="meta">SystemVerilog / RTL verification</p>
-            <h3>What happens when a full FIFO gets a push and a pop?</h3>
+            <h3>FIFO design and verification</h3>
           </div>
           <div>
             <p>
-              This circular buffer checks capacity before the clock edge. A full
-              buffer accepts only the pop. An empty one accepts only the push. A
-              reference queue checks behavior over 36,000 simulated cycles.
+              One edge case in this circular buffer is easy to miss. If a read
+              and a write arrive together when the buffer is full, only the read
+              goes through. The hardware checks capacity before the clock edge.
             </p>
             <details>
-              <summary>Inside the simulation</summary>
+              <summary>How the simulation works</summary>
               <p>
-                The scoreboard tracks the order and number of stored values
-                across 12 width and depth combinations. Each runs for 3,000
-                pseudorandom cycles, including pointer wraparound and resets
-                during traffic.
+                A reference queue checks the order and number of stored values
+                across 12 combinations of width and depth. The simulation covers
+                36,000 cycles, including pointer wraparound and resets while
+                data is moving.
               </p>
               <a
                 href="https://github.com/ml-felipe/systemverilog-circular-buffer/blob/main/tests/tb_scoreboard.sv"
-                >Inspect the scoreboard ↗</a
+                >Read the testbench ↗</a
               >
             </details>
             <a href="https://github.com/ml-felipe/systemverilog-circular-buffer"
-              >View RTL source ↗</a
+              >View source ↗</a
+            >
+          </div>
+        </article>
+        <article id="mandelbrot">
+          <div>
+            <p class="meta">C++17 / OpenMP</p>
+            <h3>Parallel Mandelbrot rendering</h3>
+          </div>
+          <div>
+            <p>
+              Split a 35-column image into blocks of 16 and you’re left with
+              three columns. The original loop could write past the end of that
+              last block. With the bounds fixed, all 162 test cases matched a
+              single-threaded reference.
+            </p>
+            <details>
+              <summary>Explore the fractal and tests</summary>
+              <figure>
+                <div class="screen">
+                  <img
+                    loading="lazy"
+                    src="assets/spiral.webp"
+                    alt="A blue and orange spiral in the Mandelbrot set."
+                  /><canvas id="plot" aria-hidden="true"></canvas>
+                </div>
+                <figcaption class="controls" hidden>
+                  <button id="out" aria-label="Zoom out">−</button
+                  ><output aria-live="polite">1×</output
+                  ><button id="in" aria-label="Zoom in">+</button
+                  ><button id="reset" aria-label="Reset zoom">↺</button>
+                </figcaption>
+              </figure>
+              <p>
+                This browser demo runs in JavaScript. The C++ coursework at UPC
+                adapts a renderer by Wilkinson and Allen. Its tests compare
+                every pixel and histogram bin across three ways of dividing the
+                work, three grid sizes, six thread counts and three iteration
+                limits.
+              </p>
+              <a
+                href="https://github.com/ml-felipe/openmp-mandelbrot/blob/main/tests/check.cpp"
+                >Read the tests ↗</a
+              >
+            </details>
+            <a href="https://github.com/ml-felipe/openmp-mandelbrot"
+              >View source ↗</a
             >
           </div>
         </article>
       </section>
-      <section id="about">
+      <section class="wrap" id="about">
         <h2>About me</h2>
-        <div>
-          <h3>Barcelona School of Informatics</h3>
-          <p>
-            I’m studying Informatics Engineering at UPC, specializing in
-            Computer Engineering. My bachelor’s thesis explores wearable
-            technology for sport. I’m looking at what athletes and coaches need
-            during training and how to test a prototype in a football session.
-          </p>
-          <h3>Outside the lab</h3>
-          <p>
-            I volunteer at an animal shelter. The little dog at the top of this
-            page is a nod to that part of my life.
-          </p>
+        <div class="bio">
+          <div>
+            <h3>Engineering in Barcelona</h3>
+            <p id="degree">
+              I studied Computer Engineering at UPC in Barcelona, with a
+              specialization in Computer Science.
+            </p>
+            <p>
+              My bachelor’s thesis focuses on wearable technology for sport. I
+              wanted to know what an athlete or coach would actually find useful
+              in the middle of a football training session.
+            </p>
+          </div>
+          <div>
+            <h3>The cats at the shelter</h3>
+            <p>
+              When I volunteer at the animal shelter, feeding the stray cats is
+              also a chance to check in on each of them. Who’s hanging back
+              today? Is someone getting pushed away from their bowl? Sometimes a
+              small change in routine is the first sign that a cat needs to see
+              a vet.
+            </p>
+            <p>
+              I help keep the peace at feeding time, flag cats that need
+              veterinary care and support the shelter’s spay and neuter work. I
+              also help find homes for the cats. That’s where getting to know
+              their individual quirks really pays off.
+            </p>
+          </div>
         </div>
       </section>
     </main>
-    <footer>
-      <a href="https://github.com/ml-felipe">github.com/ml-felipe ↗</a
-      ><a href="#top">Back to top ↑</a>
+    <footer id="contact">
+      <div>
+        <h2>Get in touch</h2>
+        <a class="address" href="mailto:f.martinezlassalle@proton.me"
+          >f.martinezlassalle@proton.me</a
+        >
+      </div>
+      <div class="actions">
+        <a href="https://www.linkedin.com/in/f-martinez-lassalle/">LinkedIn ↗</a
+        ><a href="https://github.com/ml-felipe">GitHub ↗</a
+        ><a href="#top">Back to top ↑</a>
+      </div>
     </footer>
   </body>
 </html>

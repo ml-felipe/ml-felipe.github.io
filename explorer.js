@@ -1,32 +1,25 @@
-const dog = document.querySelector("#dog").getContext("2d");
+const cat = document.querySelector("#cat").getContext("2d");
 const sprite = [
-  "                   ##    ##",
-  "                  ####  ###",
-  "                  #########",
-  "                  #########",
-  "                  ######.##",
-  "  ##             #############",
-  "   ##            #############",
-  "    ###         ###########",
-  "     ##########+++++++",
-  "     #################",
-  "    ##################",
-  "    ##################",
-  "    #################",
-  "    #######     ####",
-  "    ### ##      ####",
-  "    ##  ##      ## #",
-  "   ##   ##      ## ##",
-  "   ###  ###     ### ##",
+  "  #             #",
+  "  ##           ##",
+  "  ####       ####",
+  "  ###############",
+  "  ###############",
+  " #################",
+  " ####..#####..####",
+  " ####..#####..####",
+  " #################",
+  "###.#####.#####.###",
+  " ############### # ",
+  "   #############",
+  "     #########",
 ];
-sprite.forEach((row, y) =>
-  [...row].forEach((cell, x) => {
-    if (cell === "#" || cell === "+") {
-      dog.fillStyle = cell === "+" ? "#ff5428" : "#141516";
-      dog.fillRect(x, y + 2, 1, 1);
-    }
-  }),
-);
+cat.fillStyle = "#ff693c";
+sprite.forEach((row, y) => {
+  for (let x = 0; x < row.length; x++) {
+    if (row[x] === "#") cat.fillRect(x, y + 1, 1, 1);
+  }
+});
 const demo = document.querySelector("video");
 demo.closest("details").addEventListener("toggle", (event) => {
   if (!event.target.open) demo.pause();
@@ -65,4 +58,8 @@ function startExplorer() {
   update(1);
   controls.hidden = false;
 }
-if (window.Worker && location.protocol !== "file:") startExplorer();
+if (window.Worker && location.protocol !== "file:") {
+  document
+    .querySelector("#mandelbrot details")
+    .addEventListener("toggle", startExplorer, { once: true });
+}
