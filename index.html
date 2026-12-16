@@ -16,7 +16,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script src="terminal.js" defer></script>
     <script src="explorer.js" defer></script>
   </head>
   <body id="top">
@@ -25,6 +26,9 @@
       <a class="brand" href="#top" aria-label="Felipe Martínez Lassalle, home"
         ><span aria-hidden="true">&gt;_</span> felipe@bcn</a
       >
+      <button id="motion" hidden>
+        <canvas width="440" height="56" aria-hidden="true"></canvas>
+      </button>
     </header>
     <main>
       <section class="hero">
