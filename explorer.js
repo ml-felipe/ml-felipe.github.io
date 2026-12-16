@@ -1,25 +1,3 @@
-const cat = document.querySelector("#cat").getContext("2d");
-const sprite = [
-  "  #             #",
-  "  ##           ##",
-  "  ####       ####",
-  "  ###############",
-  "  ###############",
-  " #################",
-  " ####..#####..####",
-  " ####..#####..####",
-  " #################",
-  "###.#####.#####.###",
-  " ############### # ",
-  "   #############",
-  "     #########",
-];
-cat.fillStyle = "#ff693c";
-sprite.forEach((row, y) => {
-  for (let x = 0; x < row.length; x++) {
-    if (row[x] === "#") cat.fillRect(x, y + 1, 1, 1);
-  }
-});
 const demo = document.querySelector("video");
 demo.closest("details").addEventListener("toggle", (event) => {
   if (!event.target.open) demo.pause();
@@ -60,6 +38,14 @@ function startExplorer() {
 }
 if (window.Worker && location.protocol !== "file:") {
   document
-    .querySelector("#mandelbrot details")
+    .querySelector("#mandelbrot")
     .addEventListener("toggle", startExplorer, { once: true });
 }
+
+// A project linked directly from a CV opens with its evidence visible.
+function revealProject() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches("details.project")) target.open = true;
+}
+window.addEventListener("hashchange", revealProject);
+revealProject();
