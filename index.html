@@ -1,9 +1,191 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#191a23"><title>Felipe Martínez Lassalle · Computer Engineering</title><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#work">Skip to projects</a><header><a class="mark" href="#top" aria-label="Felipe Martínez Lassalle, home">fm<span>/</span>l</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#about">About</a><a href="#shelter">Volunteering</a></nav><a class="external" href="https://github.com/ml-felipe">GitHub ↗</a></header>
-<main id="top"><section class="hero"><canvas id="land" aria-hidden="true"></canvas><div class="shade"></div><div class="intro"><p class="label"><i></i> UPC · COMPUTER ENGINEERING</p><h1>Felipe<br>Martínez <em>Lassalle</em></h1><p class="lead">I build and test systems where software meets hardware.</p><a class="action" href="#work">Explore projects <b>↓</b></a></div><div class="caption">FIELD STUDY &nbsp;/&nbsp; DUSK</div></section>
-<section class="content" id="work"><div class="sectionhead"><h2>Selected work<span>.</span></h2><small>ENGINEERING PROJECTS</small></div>
-<a class="project" href="https://github.com/ml-felipe/openmp-mandelbrot"><div class="art fractal"><canvas id="fractal" width="300" height="160" aria-hidden="true"></canvas></div><div><small>C++ &nbsp;/&nbsp; OPENMP</small><h3>Parallel Mandelbrot</h3><p>Three ways to divide a fractal across threads. Compare every pixel and histogram bin with a scalar reference across 162 test cases.</p></div><b>↗</b></a>
-<a class="project" href="https://github.com/ml-felipe/tftProto_SPIdriver"><div class="art pixels" aria-hidden="true"></div><div><small>C &nbsp;/&nbsp; EMBEDDED SYSTEMS</small><h3>A display over SPI</h3><p>From register writes to images on a 240 × 320 TFT. The Raspberry Pi driver separates image decoding from hardware access for host-side testing.</p></div><b>↗</b></a>
-<a class="project" href="https://github.com/ml-felipe/systemverilog-circular-buffer"><div class="art wave" aria-hidden="true">▁▁▔▔▁▔▔▁<br>▔▁▁▔▁▁▔▔</div><div><small>SYSTEMVERILOG &nbsp;/&nbsp; VERIFICATION</small><h3>Testing a circular buffer</h3><p>A queue-based scoreboard exercises ordering, pointer wraparound and simultaneous reads and writes across 36,000 simulation cycles.</p></div><b>↗</b></a></section>
-<div class="notes"><section id="about"><small>UPC · BARCELONATECH</small><h2>About me</h2><p>I study Informatics Engineering at the Barcelona School of Informatics, specializing in Computer Engineering. I’m interested in graduate systems software and embedded roles.</p></section><section id="shelter"><small>BEYOND ENGINEERING</small><h2>Volunteering</h2><p>Outside my studies, I volunteer at an animal shelter. Animal welfare is one of the ways I choose to spend my time.</p></section></div></main><footer>Felipe Martínez Lassalle <a href="#top">Back to top ↑</a></footer><script src="landscape.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Felipe Martínez Lassalle — Systems &amp; embedded software</title>
+    <meta
+      name="description"
+      content="Computer engineering student at UPC Barcelona. Explore a parallel renderer, a Raspberry Pi display driver and SystemVerilog verification work."
+    />
+    <link
+      rel="preload"
+      href="assets/barlow.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="explorer.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#work">Skip to projects</a>
+    <header>
+      <a class="brand" href="#top" aria-label="Felipe Martínez Lassalle, home"
+        ><canvas id="dog" width="30" height="22" aria-hidden="true"></canvas
+        >ml-felipe</a
+      >
+      <nav>
+        <a href="#work">Projects</a><a href="#about">About</a
+        ><a href="https://github.com/ml-felipe">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <p class="location">Barcelona, Spain</p>
+          <h1>Felipe<br />Martínez<br />Lassalle</h1>
+          <p class="lead">
+            I study computer engineering at UPC and write C and C++. I’m looking
+            for graduate roles in
+            <strong>systems and embedded software.</strong>
+          </p>
+          <a class="cta" href="#work">See my work <span>↓</span></a>
+        </div>
+        <figure id="explorer">
+          <div class="screen">
+            <img
+              src="assets/spiral.webp"
+              alt="A spiral of the Mandelbrot set rendered in electric blue, ink and orange."
+            /><canvas id="plot" aria-hidden="true"></canvas>
+          </div>
+          <figcaption>
+            <a href="#mandelbrot">Mandelbrot set ↓</a>
+            <div class="controls" hidden>
+              <button id="out" aria-label="Zoom out">−</button
+              ><output aria-live="polite">1×</output
+              ><button id="in" aria-label="Zoom in">+</button
+              ><button id="reset" aria-label="Reset zoom">↺</button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="work">
+        <h2>Selected projects</h2>
+        <p class="context">
+          Three projects from my coursework at UPC, with source code and tests.
+        </p>
+        <article id="mandelbrot">
+          <div>
+            <p class="meta">C++17 / OpenMP</p>
+            <h3>Splitting the Mandelbrot set across threads</h3>
+          </div>
+          <div>
+            <p>
+              A 35-column image split into blocks of 16 leaves three columns at
+              the end. The original loop could write past that edge. Clipping
+              the final block and using a fixed block size brought all 162 test
+              cases into agreement with a single-threaded reference.
+            </p>
+            <details>
+              <summary>How the fix was tested</summary>
+              <p>
+                The tests compare every pixel and histogram bin. The matrix
+                covers three scheduling strategies, three grid sizes, six thread
+                counts and three iteration limits.
+              </p>
+              <p>
+                The zoom controls above run a separate JavaScript renderer in a
+                browser worker. The linked UPC coursework adapts a renderer by
+                Wilkinson and Allen.
+              </p>
+              <a
+                href="https://github.com/ml-felipe/openmp-mandelbrot/blob/main/tests/check.cpp"
+                >Read the test ↗</a
+              >
+            </details>
+            <a href="https://github.com/ml-felipe/openmp-mandelbrot"
+              >View C++ source ↗</a
+            >
+          </div>
+        </article>
+        <article id="display">
+          <div>
+            <p class="meta">C / Raspberry Pi / SPI</p>
+            <h3>Putting a rabbit on a 240 × 320 display</h3>
+          </div>
+          <div>
+            <p>
+              The driver decodes a BMP image, converts the pixels to RGB565 and
+              sends them over SPI. A local copy of the screen lets the program
+              redraw areas without reading pixels back from the display.
+            </p>
+            <details>
+              <summary>Watch the original hardware demo</summary>
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="assets/display.jpg"
+                src="assets/display.mp4"
+                aria-label="A Raspberry Pi draws a rabbit photograph on the TFT display"
+              ></video>
+              <p>
+                The recording predates the latest fixes. Host tests use a mock
+                SPI interface to check byte order and verify that out-of-bounds
+                requests send no data.
+              </p>
+              <a
+                href="https://github.com/ml-felipe/tftProto_SPIdriver/blob/main/tests/test_driver.c"
+                >Read the driver tests ↗</a
+              >
+            </details>
+            <a href="https://github.com/ml-felipe/tftProto_SPIdriver"
+              >View driver source ↗</a
+            >
+          </div>
+        </article>
+        <article id="fifo">
+          <div>
+            <p class="meta">SystemVerilog / RTL verification</p>
+            <h3>What happens when a full FIFO gets a push and a pop?</h3>
+          </div>
+          <div>
+            <p>
+              This circular buffer checks capacity before the clock edge. A full
+              buffer accepts only the pop. An empty one accepts only the push. A
+              reference queue checks behavior over 36,000 simulated cycles.
+            </p>
+            <details>
+              <summary>Inside the simulation</summary>
+              <p>
+                The scoreboard tracks the order and number of stored values
+                across 12 width and depth combinations. Each runs for 3,000
+                pseudorandom cycles, including pointer wraparound and resets
+                during traffic.
+              </p>
+              <a
+                href="https://github.com/ml-felipe/systemverilog-circular-buffer/blob/main/tests/tb_scoreboard.sv"
+                >Inspect the scoreboard ↗</a
+              >
+            </details>
+            <a href="https://github.com/ml-felipe/systemverilog-circular-buffer"
+              >View RTL source ↗</a
+            >
+          </div>
+        </article>
+      </section>
+      <section id="about">
+        <h2>About me</h2>
+        <div>
+          <h3>Barcelona School of Informatics</h3>
+          <p>
+            I’m studying Informatics Engineering at UPC, specializing in
+            Computer Engineering. My bachelor’s thesis explores wearable
+            technology for sport. I’m looking at what athletes and coaches need
+            during training and how to test a prototype in a football session.
+          </p>
+          <h3>Outside the lab</h3>
+          <p>
+            I volunteer at an animal shelter. The little dog at the top of this
+            page is a nod to that part of my life.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/ml-felipe">github.com/ml-felipe ↗</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
