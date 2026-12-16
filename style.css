@@ -64,7 +64,6 @@ summary:hover {
 header,
 footer,
 .brand,
-nav,
 .actions,
 .controls:not([hidden]) {
   display: flex;
@@ -77,7 +76,7 @@ footer {
 }
 header {
   height: 62px;
-  padding: 0 3%;
+  padding: 0 var(--pad);
   border-bottom: 1px solid var(--rule);
   font: 14px var(--mono);
 }
@@ -89,24 +88,32 @@ header {
   font: 600 19px var(--mono);
   letter-spacing: -0.08em;
 }
-nav {
-  gap: clamp(18px, 3vw, 44px);
-  color: #ddd;
-}
 main {
   padding: 0 var(--pad);
-}
-.hero {
-  display: grid;
-  grid-template-columns: 58% 42%;
-  align-items: center;
-  padding: clamp(44px, 5vw, 76px) 0;
 }
 .prompt,
 .actions,
 .stack,
 .description a {
   font: 14px/1.5 var(--mono);
+}
+.hero {
+  padding: clamp(36px, 4vw, 64px) 0;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 22px 32px;
+}
+.intro :is(h1, .prompt) {
+  grid-column: 1 / -1;
+}
+.prompt span {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  width: 6ch;
 }
 .prompt {
   color: #ddd;
@@ -129,15 +136,15 @@ h2:before {
 }
 h1 {
   font-family: Inter, sans-serif;
-  font-size: clamp(38px, 4.95vw, 70px);
+  font-size: clamp(38px, 6.7vw, 96px);
   font-weight: 540;
   line-height: 1.04;
   letter-spacing: -0.049em;
-  margin: 19px 0 21px;
+  text-wrap: balance;
 }
 .lead {
   max-width: 49ch;
-  margin: 17px 0 27px;
+
   color: #ddd;
   font-size: clamp(16px, 1.22vw, 18px);
 }
@@ -156,15 +163,9 @@ h1 {
   color: white;
 }
 .intro .actions a:is(:hover, :focus-visible),
-summary:hover {
+summary:is(:hover, :focus-visible) {
   background: white;
   color: black;
-}
-#rack {
-  width: 107%;
-  display: block;
-  background: radial-gradient(#55555588 0.7px, transparent 1px) center/14px 14px;
-  mask-image: radial-gradient(ellipse at center, #000 58%, transparent 80%);
 }
 .wrap,
 footer {
@@ -215,8 +216,8 @@ summary:after {
 .project:last-child .branch:before {
   content: "└─";
 }
-summary:hover :is(.stack, .branch:before),
-summary:hover:after {
+summary:is(:hover, :focus-visible) :is(.stack, .branch:before),
+summary:is(:hover, :focus-visible):after {
   color: inherit;
 }
 .stack {
@@ -320,11 +321,9 @@ footer h2 {
   color: var(--bright);
 }
 @media (max-width: 950px) {
-  .hero {
-    grid-template-columns: 62% 38%;
-  }
-  .lead {
-    max-width: 36ch;
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
   .stack {
     font-size: 12px;
@@ -349,28 +348,17 @@ footer h2 {
     height: 54px;
     padding: 0 var(--pad);
   }
-  nav {
-    gap: 15px;
-  }
   .brand {
     gap: 6px;
   }
   .brand span {
     font-size: 15px;
   }
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    padding: 32px 0 12px;
-  }
   h1 {
-    font-size: clamp(30px, 9.7vw, 58px);
-    margin: 16px 0;
+    font-size: clamp(30px, 9.7vw, 62px);
   }
   .lead {
     max-width: 48ch;
-    margin: 14px 0 22px;
   }
   .actions {
     font-size: 13px;
@@ -384,14 +372,7 @@ footer h2 {
   .intro .actions a {
     width: 100%;
   }
-  .intro {
-    width: 100%;
-  }
-  #rack {
-    width: min(82%, 340px);
-    align-self: center;
-    margin: 15px 0 0;
-  }
+
   .wrap {
     padding: 24px 0 32px;
   }
@@ -417,10 +398,6 @@ footer h2 {
   }
 }
 @media (max-width: 370px) {
-  .brand span {
-    display: none;
-  }
-  nav,
   .actions {
     gap: 11px;
   }
@@ -435,8 +412,7 @@ footer h2 {
   color: white;
 }
 .bio a:hover,
-.description a:hover,
-nav a:hover {
+.description a:hover {
   text-decoration-style: double;
   text-decoration-line: underline;
 }
@@ -458,5 +434,58 @@ dd {
 @media (min-width: 741px) and (max-width: 950px) {
   .intro .actions a {
     width: 96px;
+  }
+}
+
+@keyframes type-command {
+  from {
+    width: 0;
+  }
+  to {
+    width: 6ch;
+  }
+}
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes show-output {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prompt span {
+    animation: type-command 0.48s steps(6, end) 0.1s backwards;
+  }
+  .prompt:after {
+    animation: cursor 1s step-end 0.6s 4;
+  }
+  .intro .actions a {
+    background-image: linear-gradient(white, white);
+    background-size: 0 100%;
+    background-repeat: no-repeat;
+    transition:
+      background-size 0.18s steps(8),
+      color 0.1s;
+  }
+  .intro .actions a:is(:hover, :focus-visible) {
+    background-color: transparent;
+    background-size: 100% 100%;
+  }
+  .branch {
+    transition: transform 0.16s ease-out;
+  }
+  summary:is(:hover, :focus-visible) .branch {
+    transform: translateX(6px);
+  }
+  details[open] > :is(.description, dl) {
+    animation: show-output 0.2s ease-out;
   }
 }
