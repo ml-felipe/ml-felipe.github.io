@@ -16,12 +16,30 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=4" />
-    <script src="terminal.js?v=3" defer></script>
-    <script defer src="sound.js"></script>
-    <script src="explorer.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=5" />
+    <script src="terminal.js?v=5" defer></script>
+    <script defer src="sound.js?v=5"></script>
+    <script defer src="demos.js"></script>
+    <script src="explorer.js?v=5" defer></script>
   </head>
   <body id="top">
+    <dialog id="welcome" aria-label="Open Felipe’s portfolio">
+      <button id="enter" autofocus aria-label="Open portfolio with sound">
+        <span class="window">
+          <span class="titlebar">&gt;_ &nbsp;felipe@bcn ~</span>
+          <span class="cover">
+            <span class="command">~/ $ whoami</span>
+            <strong>Felipe<br />Martínez Lassalle</strong>
+            <span>Computer engineer · Barcelona</span>
+            <span>C &amp; C++ / Embedded systems</span>
+            <span class="open-label"
+              >Open portfolio <span aria-hidden="true">↗</span></span
+            >
+            <small>Click, tap or press Enter · Sound on</small>
+          </span></span
+        >
+      </button>
+    </dialog>
     <a class="skip" href="#work">Skip to projects</a>
     <header>
       <a class="brand" href="#top" aria-label="Felipe Martínez Lassalle, home"
@@ -35,14 +53,16 @@
           <p class="prompt" aria-hidden="true"><span>whoami</span></p>
           <h1>Felipe<br />Martínez Lassalle</h1>
           <p class="lead">
-            I’m a computer engineer based in Barcelona, specializing in computer
-            science.
+            I’m a computer engineer in Barcelona with a computer science
+            specialization. I write C and C++ for embedded systems and parallel
+            computing.
           </p>
           <div class="actions">
             <a href="mailto:f.martinezlassalle@proton.me">Email</a
             ><a href="https://www.linkedin.com/in/f-martinez-lassalle/"
               >LinkedIn</a
-            ><a href="https://github.com/ml-felipe">GitHub</a>
+            ><a href="https://github.com/ml-felipe">GitHub</a
+            ><a href="Felipe-Martinez-Lassalle.pdf" download>Profile PDF ↓</a>
           </div>
         </div>
       </section>
@@ -52,10 +72,26 @@
         <details class="project" id="display">
           <summary>
             <span class="branch" aria-hidden="true"></span
-            ><span>TFT display driver</span
+            ><span
+              >TFT display driver<small
+                >Swapped colours on a write-only screen using a 150 KiB
+                framebuffer.</small
+              ></span
             ><span class="stack">C / Raspberry Pi / SPI</span>
           </summary>
           <div class="description">
+            <figure class="demo" hidden>
+              <canvas
+                width="720"
+                height="240"
+                role="img"
+                aria-label="Rows of pixels fill a simulated display, drawing a mountain landscape."
+              ></canvas>
+              <figcaption>
+                <span class="status"></span
+                ><button type="button" class="replay">Replay</button>
+              </figcaption>
+            </figure>
             <p>
               How do you change a background colour when you can’t read pixels
               back from the screen? For this Raspberry Pi driver, I keep a copy
@@ -90,10 +126,26 @@
         <details class="project" id="fifo">
           <summary>
             <span class="branch" aria-hidden="true"></span
-            ><span>FIFO design and verification</span
+            ><span
+              >FIFO design and verification<small
+                >Checked 12 buffer configurations across 36,000 simulated clock
+                cycles.</small
+              ></span
             ><span class="stack">SystemVerilog / RTL verification</span>
           </summary>
           <div class="description">
+            <figure class="demo" hidden>
+              <canvas
+                width="720"
+                height="240"
+                role="img"
+                aria-label="A four-slot queue fills, rejects a write at capacity and empties in order."
+              ></canvas>
+              <figcaption>
+                <span class="status"></span
+                ><button type="button" class="replay">Replay</button>
+              </figcaption>
+            </figure>
             <p>
               One edge case in this circular buffer is easy to miss. If a read
               and a write arrive together when the buffer is full, only the read
@@ -120,7 +172,11 @@
         <details class="project" id="mandelbrot">
           <summary>
             <span class="branch" aria-hidden="true"></span
-            ><span>Parallel Mandelbrot rendering</span
+            ><span
+              >Parallel Mandelbrot rendering<small
+                >Fixed a boundary error and matched the reference image in all
+                162 test cases.</small
+              ></span
             ><span class="stack">C++17 / OpenMP</span>
           </summary>
           <div class="description">
@@ -131,7 +187,7 @@
               single-threaded reference.
             </p>
 
-            <h3>Explore the fractal and tests</h3>
+            <h3>Parallel rendering in four bands</h3>
             <figure>
               <div class="screen">
                 <img
@@ -144,14 +200,16 @@
                 <button id="out" aria-label="Zoom out">−</button
                 ><output aria-live="polite">1×</output
                 ><button id="in" aria-label="Zoom in">+</button
+                ><button class="replay" id="rerender">Replay</button
                 ><button id="reset" aria-label="Reset zoom">↺</button>
               </figcaption>
             </figure>
             <p>
-              This browser demo runs in JavaScript. The C++ coursework at UPC
-              adapts a renderer by Wilkinson and Allen. Its tests compare every
-              pixel and histogram bin across three ways of dividing the work,
-              three grid sizes, six thread counts and three iteration limits.
+              Four browser workers draw separate bands of the image in
+              JavaScript. The C++ coursework at UPC adapts a renderer by
+              Wilkinson and Allen. Its tests compare every pixel and histogram
+              bin across three ways of dividing the work, three grid sizes, six
+              thread counts and three iteration limits.
             </p>
             <a
               href="https://github.com/ml-felipe/openmp-mandelbrot/blob/main/tests/check.cpp"
@@ -159,6 +217,72 @@
             >
 
             <a href="https://github.com/ml-felipe/openmp-mandelbrot"
+              >View source ↗</a
+            >
+          </div>
+        </details>
+        <details class="project" id="zeos">
+          <summary>
+            <span class="branch" aria-hidden="true"></span
+            ><span
+              >ZeOS kernel programming<small
+                >Tested five wake-up scenarios for a 32-bit x86 teaching
+                kernel.</small
+              ></span
+            ><span class="stack">C / x86 assembly</span>
+          </summary>
+          <div class="description">
+            <figure class="demo" hidden>
+              <canvas
+                width="720"
+                height="240"
+                role="img"
+                aria-label="Three processes take turns on the CPU as one blocks and is woken."
+              ></canvas>
+              <figcaption>
+                <span class="status"></span
+                ><button type="button" class="replay">Replay</button>
+              </figcaption>
+            </figure>
+            <p>
+              A blocked process can’t run until it’s ready again. This
+              illustration shows how the scheduler can give another process its
+              turn in the meantime. The host tests exercise the unblock system
+              call in isolation. The full kernel build is still unverified.
+            </p>
+            <a href="https://github.com/ml-felipe/zeos-kernel">View source ↗</a>
+          </div>
+        </details>
+        <details class="project" id="planner">
+          <summary>
+            <span class="branch" aria-hidden="true"></span
+            ><span
+              >AI travel planning<small
+                >Modelled 14 planning problems with different costs, time limits
+                and goals.</small
+              ></span
+            ><span class="stack">CLIPS / PDDL</span>
+          </summary>
+          <div class="description">
+            <figure class="demo" hidden>
+              <canvas
+                width="720"
+                height="240"
+                role="img"
+                aria-label="A route search compares two paths and selects the cheaper connection."
+              ></canvas>
+              <figcaption>
+                <span class="status"></span
+                ><button type="button" class="replay">Replay</button>
+              </figcaption>
+            </figure>
+            <p>
+              The CLIPS expert system ranks destinations against traveller
+              preferences. The PDDL model describes the steps of a trip and
+              tracks cost, time and interest. This simplified example shows how
+              a different stop can bring a route within budget.
+            </p>
+            <a href="https://github.com/ml-felipe/ai-travel-planning"
               >View source ↗</a
             >
           </div>
@@ -265,12 +389,6 @@
       <div class="actions">
         <a href="https://www.linkedin.com/in/f-martinez-lassalle/">LinkedIn</a
         ><a href="https://github.com/ml-felipe">GitHub</a>
-      </div>
-      <div class="preferences">
-        <button id="sound" type="button" aria-pressed="true" hidden>
-          Sound
-        </button>
-        <button id="motion" type="button" hidden>Motion</button>
       </div>
     </footer>
   </body>

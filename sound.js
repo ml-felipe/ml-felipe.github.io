@@ -1,8 +1,8 @@
 // Short, original bell-like tones with an inharmonic tail and a soft attack.
-const sound = document.querySelector("#sound");
+
 const interactive = "a[href], summary, button:enabled";
 let context;
-let enabled = true;
+
 let lastHover = -Infinity;
 
 function tone(frequency, endFrequency, amplitude, decay, delay = 0) {
@@ -23,8 +23,7 @@ function tone(frequency, endFrequency, amplitude, decay, delay = 0) {
 }
 
 function hover() {
-  if (!enabled || performance.now() - lastHover < 85) return;
-  context ??= new AudioContext();
+  if (!context || performance.now() - lastHover < 85) return;
   // Never queue a blocked hover to play over the user's first click.
   if (context.state !== "running") return;
   lastHover = performance.now();
@@ -46,11 +45,6 @@ function activateAudio() {
 }
 
 if (window.AudioContext) {
-  sound.hidden = false;
-  sound.addEventListener("click", () => {
-    enabled = !enabled;
-    sound.setAttribute("aria-pressed", String(enabled));
-  });
   document.addEventListener("pointerover", (event) => {
     const target = event.target.closest(interactive);
     if (
@@ -60,9 +54,7 @@ if (window.AudioContext) {
     )
       hover();
   });
-  document.addEventListener("keydown", (event) => {
-    if (enabled && event.key === "Tab") activateAudio();
-  });
+
   document.addEventListener("focusin", (event) => {
     if (
       event.target.matches(interactive) &&
@@ -71,13 +63,12 @@ if (window.AudioContext) {
       hover();
   });
   document.addEventListener("pointerdown", (event) => {
-    if (!enabled || event.button !== 0 || event.pointerType !== "mouse") return;
+    if (!context || event.button !== 0 || event.pointerType !== "mouse") return;
     activateAudio();
     // Start before an external link unloads this document.
     if (event.target.closest('a[href^="https:"]')) confirmSelection();
   });
   document.addEventListener("click", (event) => {
-    if (!enabled) return;
     activateAudio();
     const target = event.target.closest(interactive);
     if (

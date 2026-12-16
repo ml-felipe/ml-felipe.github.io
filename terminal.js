@@ -1,18 +1,41 @@
-const motion = document.querySelector("#motion");
 const preference = matchMedia("(prefers-reduced-motion: reduce)");
-
-function setMotion(enabled) {
-  document.documentElement.toggleAttribute("data-motion", enabled);
-  motion.setAttribute("aria-pressed", String(enabled));
+const welcome = document.querySelector("#welcome");
+function applyMotion() {
+  document.documentElement.toggleAttribute("data-motion", !preference.matches);
 }
-
-motion.hidden = false;
-motion.addEventListener("click", () =>
-  setMotion(motion.getAttribute("aria-pressed") !== "true"),
+preference.addEventListener("change", applyMotion);
+welcome.showModal();
+document.addEventListener("keydown", (event) => {
+  if (welcome.open && event.key === "Enter") {
+    event.preventDefault();
+    document.querySelector("#enter").click();
+  }
+});
+welcome.addEventListener("cancel", (event) => event.preventDefault());
+document.querySelector("#enter").addEventListener(
+  "click",
+  () => {
+    welcome.close();
+    applyMotion();
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches("details.project")) target.open = true;
+    const focus =
+      target?.querySelector("summary") ?? document.querySelector("h1");
+    focus.tabIndex = focus.matches("summary") ? 0 : -1;
+    focus.focus({ preventScroll: true });
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+    if (!preference.matches)
+      document.querySelector("main").animate(
+        [
+          { opacity: 0.4, transform: "translateY(12px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 280, easing: "ease-out" },
+      );
+  },
+  { once: true },
 );
-preference.addEventListener("change", () => setMotion(!preference.matches));
-setMotion(!preference.matches);
-
 // Keep the working directory in sync with the section under the header.
 const path = document.querySelector("#path");
 const sections = [
