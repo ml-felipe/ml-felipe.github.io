@@ -1,45 +1,52 @@
-const motionButton = document.querySelector("#motion");
-const signal = motionButton.querySelector("canvas");
-const ink = signal.getContext("2d");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let timer;
-let phase = 0;
-
-// Render a moving trace on a fixed grid of terminal-sized dots.
-function drawSignal() {
-  ink.clearRect(0, 0, signal.width, signal.height);
-  for (let column = 0; column < 55; column++) {
-    const x = column + phase;
-    const wave = Math.sin(x * 0.35) * Math.cos(x * 0.078);
-    const y = 4 + Math.round(3.6 * wave);
-    ink.fillStyle = "#414141";
-    ink.fillRect(column * 8, 26, 4, 4);
-    ink.fillStyle = "#fff";
-    ink.fillRect(column * 8, 2 + y * 6, 5, 5);
-  }
-}
+const motion = document.querySelector("#motion");
+const preference = matchMedia("(prefers-reduced-motion: reduce)");
 
 function setMotion(enabled) {
-  clearInterval(timer);
   document.documentElement.toggleAttribute("data-motion", enabled);
-  motionButton.toggleAttribute("data-paused", !enabled);
-  const label = enabled ? "Pause animations" : "Play animations";
-  motionButton.setAttribute("aria-label", label);
-  motionButton.title = label;
-  drawSignal();
-  if (enabled) {
-    timer = setInterval(() => {
-      phase += 0.7;
-      drawSignal();
-    }, 80);
-  }
+  motion.setAttribute("aria-pressed", String(enabled));
 }
 
-motionButton.hidden = false;
-motionButton.addEventListener("click", () =>
-  setMotion(motionButton.hasAttribute("data-paused")),
+motion.hidden = false;
+motion.addEventListener("click", () =>
+  setMotion(motion.getAttribute("aria-pressed") !== "true"),
 );
-reducedMotion.addEventListener("change", () =>
-  setMotion(!reducedMotion.matches),
-);
-setMotion(!reducedMotion.matches);
+preference.addEventListener("change", () => setMotion(!preference.matches));
+setMotion(!preference.matches);
+
+// Keep the working directory in sync with the section under the header.
+const path = document.querySelector("#path");
+const sections = [
+  [document.querySelector("#work"), "projects"],
+  [document.querySelector("#about"), "about"],
+];
+function updatePath() {
+  let directory = "~";
+  for (const [section, name] of sections) {
+    if (section.getBoundingClientRect().top <= innerHeight * 0.35) {
+      directory = "~/" + name;
+    }
+  }
+  if (path.textContent !== directory) path.textContent = directory;
+}
+window.addEventListener("scroll", updatePath, { passive: true });
+window.addEventListener("resize", updatePath);
+document.addEventListener("toggle", updatePath, true);
+updatePath();
+
+// Move the same block cursor between rows for pointer and keyboard navigation.
+const work = document.querySelector("#work");
+const cursor = document.querySelector("#selection");
+function selectRow(event) {
+  const row = event.target.closest("summary");
+  if (row && work.contains(row)) {
+    const center = row.getBoundingClientRect().top + row.offsetHeight / 2;
+    cursor.style.top = center - work.getBoundingClientRect().top + "px";
+    cursor.style.opacity = "1";
+  } else {
+    cursor.style.opacity = "0";
+  }
+}
+work.addEventListener("pointerover", selectRow);
+work.addEventListener("pointerleave", () => (cursor.style.opacity = "0"));
+document.addEventListener("focusin", selectRow);
+window.addEventListener("resize", () => (cursor.style.opacity = "0"));

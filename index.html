@@ -16,8 +16,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=2" />
-    <script src="terminal.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script src="terminal.js?v=3" defer></script>
+    <script defer src="sound.js"></script>
     <script src="explorer.js" defer></script>
   </head>
   <body id="top">
@@ -26,15 +27,19 @@
       <a class="brand" href="#top" aria-label="Felipe Martínez Lassalle, home"
         ><span aria-hidden="true">&gt;_</span> felipe@bcn</a
       >
-      <button id="motion" hidden>
-        <canvas width="440" height="56" aria-hidden="true"></canvas>
-      </button>
+      <span id="path" aria-hidden="true">~</span>
+      <div class="preferences">
+        <button id="sound" type="button" aria-pressed="true" hidden>
+          Sound
+        </button>
+        <button id="motion" type="button" hidden>Motion</button>
+      </div>
     </header>
     <main>
       <section class="hero">
         <div class="intro">
           <p class="prompt" aria-hidden="true"><span>whoami</span></p>
-          <h1>Felipe Martínez Lassalle</h1>
+          <h1>Felipe<br />Martínez Lassalle</h1>
           <p class="lead">
             I’m a computer engineer based in Barcelona, specializing in computer
             science.
@@ -49,6 +54,7 @@
       </section>
       <section class="wrap" id="work">
         <h2>Selected projects</h2>
+        <span id="selection" aria-hidden="true"></span>
         <details class="project" id="display">
           <summary>
             <span class="branch" aria-hidden="true"></span
