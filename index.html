@@ -30,12 +30,11 @@
           <span class="cover">
             <span class="command">~/ $ whoami</span>
             <strong>Felipe<br />Martínez Lassalle</strong>
-            <span>Computer engineer · Barcelona</span>
-            <span>C &amp; C++ / Embedded systems</span>
+            <span>Computer engineer</span>
+            <span>Computer science</span>
             <span class="open-label"
               >Open portfolio <span aria-hidden="true">↗</span></span
             >
-            <small>Click, tap or press Enter · Sound on</small>
           </span></span
         >
       </button>
@@ -53,16 +52,15 @@
           <p class="prompt" aria-hidden="true"><span>whoami</span></p>
           <h1>Felipe<br />Martínez Lassalle</h1>
           <p class="lead">
-            I’m a computer engineer in Barcelona with a computer science
-            specialization. I write C and C++ for embedded systems and parallel
-            computing.
+            Computer engineer with a computer science
+            intensification. Based in Barcelona.
           </p>
           <div class="actions">
             <a href="mailto:f.martinezlassalle@proton.me">Email</a
             ><a href="https://www.linkedin.com/in/f-martinez-lassalle/"
               >LinkedIn</a
             ><a href="https://github.com/ml-felipe">GitHub</a
-            ><a href="Felipe-Martinez-Lassalle.pdf" download>Profile PDF ↓</a>
+            ><a href="Felipe-Martinez-Lassalle.pdf" download>CV ↓</a>
           </div>
         </div>
       </section>
@@ -74,8 +72,7 @@
             <span class="branch" aria-hidden="true"></span
             ><span
               >TFT display driver<small
-                >Swapped colours on a write-only screen using a 150 KiB
-                framebuffer.</small
+                >Firmware development for Raspberry Pi.</small
               ></span
             ><span class="stack">C / Raspberry Pi / SPI</span>
           </summary>
@@ -108,11 +105,6 @@
               src="assets/display.mp4"
               aria-label="A Raspberry Pi draws a rabbit photograph on the TFT display"
             ></video>
-            <p>
-              This is an early recording of the driver drawing a bitmap. The
-              current tests use a mock SPI interface to check byte order and
-              catch invalid drawing requests without a Pi connected.
-            </p>
             <a
               href="https://github.com/ml-felipe/tftProto_SPIdriver/blob/main/tests/test_driver.c"
               >Read the driver tests ↗</a
@@ -128,8 +120,7 @@
             <span class="branch" aria-hidden="true"></span
             ><span
               >FIFO design and verification<small
-                >Checked 12 buffer configurations across 36,000 simulated clock
-                cycles.</small
+                >Universal testbench for circular buffers.</small
               ></span
             ><span class="stack">SystemVerilog / RTL verification</span>
           </summary>
@@ -147,9 +138,8 @@
               </figcaption>
             </figure>
             <p>
-              One edge case in this circular buffer is easy to miss. If a read
-              and a write arrive together when the buffer is full, only the read
-              goes through. The hardware checks capacity before the clock edge.
+              This is a universal testbench for circular buffers. It verifies the
+              correct operation of the buffer under various conditions.
             </p>
 
             <h3>How the simulation works</h3>
@@ -307,13 +297,9 @@
               team used Prolog to recommend trips for the Skyscanner challenge.
             </p>
             <p>
-              I’m proficient in symbolic AI, particularly rule-based reasoning
-              and automated planning. I built a
-              <a href="https://github.com/ml-felipe/ai-travel-planning"
-                >travel planner</a
-              >
-              using CLIPS to match travellers with destinations and PDDL to plan
-              routes within a budget.
+              I’m proficient in AI use. Know how to deploy agents and integrate them into workflows
+              to upgrade produtivity and efficiency. I have experience in prompt engineering, fine-tuning,
+              and evaluating AI models for specific tasks.
             </p>
             <details class="coursework">
               <summary>More from my coursework</summary>
