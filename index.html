@@ -8,7 +8,7 @@
       name="description"
       content="Felipe Martínez Lassalle, Barcelona. C and C++ projects in embedded systems, computer architecture and parallel computing."
     />
-    <meta name="theme-color" content="#0e1215" />
+    <meta name="theme-color" content="#000000" />
     <link
       rel="preload"
       href="assets/inter.woff2"
@@ -36,19 +36,15 @@
         <div class="intro">
           <p class="prompt" aria-hidden="true">whoami</p>
           <h1>Felipe<br />Martínez Lassalle</h1>
-          <p class="role">
-            Computer Engineer <span> / </span> Barcelona, Spain
-          </p>
           <p class="lead">
-            I work in C and C++, from Raspberry Pi display drivers to parallel
-            rendering. I’m looking for a role in systems or embedded software.
+            I’m a computer engineer based in Barcelona, specializing in computer
+            science.
           </p>
           <div class="actions">
-            <a class="cta" href="mailto:f.martinezlassalle@proton.me"
-              >Email me ↗</a
+            <a href="mailto:f.martinezlassalle@proton.me">Email</a
             ><a href="https://www.linkedin.com/in/f-martinez-lassalle/"
-              >LinkedIn ↗</a
-            ><a href="https://github.com/ml-felipe">GitHub ↗</a>
+              >LinkedIn</a
+            ><a href="https://github.com/ml-felipe">GitHub</a>
           </div>
         </div>
         <canvas id="rack" width="1020" height="740" aria-hidden="true"></canvas>
@@ -57,7 +53,7 @@
         <h2>Selected projects</h2>
         <details class="project" id="display">
           <summary>
-            <span class="folder" aria-hidden="true"></span
+            <span class="branch" aria-hidden="true"></span
             ><span>TFT display driver</span
             ><span class="stack">C / Raspberry Pi / SPI</span>
           </summary>
@@ -95,7 +91,7 @@
         </details>
         <details class="project" id="fifo">
           <summary>
-            <span class="folder" aria-hidden="true"></span
+            <span class="branch" aria-hidden="true"></span
             ><span>FIFO design and verification</span
             ><span class="stack">SystemVerilog / RTL verification</span>
           </summary>
@@ -125,7 +121,7 @@
         </details>
         <details class="project" id="mandelbrot">
           <summary>
-            <span class="folder" aria-hidden="true"></span
+            <span class="branch" aria-hidden="true"></span
             ><span>Parallel Mandelbrot rendering</span
             ><span class="stack">C++17 / OpenMP</span>
           </summary>
@@ -174,31 +170,88 @@
         <h2>About me</h2>
         <div class="bio">
           <div>
-            <h3>Engineering in Barcelona</h3>
-            <p id="degree">
-              I studied Computer Engineering at UPC in Barcelona, with a
-              specialization in Computer Science.
+            <h3>Experience</h3>
+            <p>
+              At UPC, I wrote bare-metal C for PIC microcontrollers to read
+              analogue signals and send data to a Raspberry Pi over UART. In
+              operating systems labs, I worked on system calls, process
+              scheduling and memory management in the
+              <a href="https://github.com/ml-felipe/zeos-kernel"
+                >ZeOS teaching kernel</a
+              >.
             </p>
             <p>
-              My bachelor’s thesis focuses on wearable technology for sport. I
-              wanted to know what an athlete or coach would actually find useful
-              in the middle of a football training session.
+              I’ve taken part in hackathons, including HackUPC 2025, where my
+              team used Prolog to recommend trips for the Skyscanner challenge.
             </p>
+            <p>
+              I’m proficient in symbolic AI, particularly rule-based reasoning
+              and automated planning. I built a
+              <a href="https://github.com/ml-felipe/ai-travel-planning"
+                >travel planner</a
+              >
+              using CLIPS to match travellers with destinations and PDDL to plan
+              routes within a budget.
+            </p>
+            <details class="coursework">
+              <summary>More from my coursework</summary>
+              <dl>
+                <dt>Hardware and embedded systems</dt>
+                <dd>
+                  Digital logic, VLSI, PCB design, processor pipelines,
+                  assembly, SystemVerilog, interrupts, analogue-to-digital
+                  conversion, SPI and UART.
+                </dd>
+                <dt>Systems and networks</dt>
+                <dd>
+                  Unix process control, concurrency, OpenMP, cache coherence,
+                  multiprocessors, data centres, TCP/IP, IPv6 and routing.
+                </dd>
+                <dt>Software and data</dt>
+                <dd>
+                  C++, Java, Python, data structures, algorithms, programming
+                  languages, software design, requirements, relational databases
+                  and SQL.
+                </dd>
+                <dt>AI and robotics</dt>
+                <dd>
+                  Heuristic search, constraint solving, logic programming,
+                  expert systems, automated planning, machine learning
+                  fundamentals and
+                  <a
+                    href="https://github.com/ml-felipe/Ros1-MobileRobot-Project"
+                    >mobile robotics with ROS</a
+                  >.
+                </dd>
+                <dt>Graphics and mathematics</dt>
+                <dd>
+                  OpenGL, interface design, computational geometry, discrete
+                  mathematics, linear algebra, calculus, probability, statistics
+                  and physics.
+                </dd>
+                <dt>Engineering practice</dt>
+                <dd>
+                  Software testing, human–computer interaction, project
+                  planning, finance and operations. My bachelor’s thesis
+                  explores wearable technology for sports training.
+                </dd>
+              </dl>
+            </details>
           </div>
           <div>
-            <h3>The cats at the shelter</h3>
+            <h3>Volunteering</h3>
             <p>
-              When I volunteer at the animal shelter, feeding the stray cats is
-              also a chance to check in on each of them. Who’s hanging back
-              today? Is someone getting pushed away from their bowl? Sometimes a
-              small change in routine is the first sign that a cat needs to see
-              a vet.
+              I care for stray cats at an animal shelter. Feeding time is when I
+              get the best sense of how each cat is doing. I look out for the
+              ones hanging back or getting pushed away from their bowls, and
+              flag changes in appetite or behaviour that might need a vet’s
+              attention.
             </p>
             <p>
-              I help keep the peace at feeding time, flag cats that need
-              veterinary care and support the shelter’s spay and neuter work. I
-              also help find homes for the cats. That’s where getting to know
-              their individual quirks really pays off.
+              I also help with the shelter’s spay and neuter programme and find
+              homes for the cats. Getting to know which ones seek out company
+              and which need a little space helps me talk to potential adopters
+              about what to expect.
             </p>
           </div>
         </div>
@@ -212,8 +265,8 @@
         >
       </div>
       <div class="actions">
-        <a href="https://www.linkedin.com/in/f-martinez-lassalle/">LinkedIn ↗</a
-        ><a href="https://github.com/ml-felipe">GitHub ↗</a
+        <a href="https://www.linkedin.com/in/f-martinez-lassalle/">LinkedIn</a
+        ><a href="https://github.com/ml-felipe">GitHub</a
         ><a href="#top">Back to top ↑</a>
       </div>
     </footer>

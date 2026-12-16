@@ -2,10 +2,10 @@
 const panel = document.querySelector("#rack");
 const ctx = panel.getContext("2d");
 ctx.scale(2, 2);
-const mint = "#83f5c2";
-const edge = "#5ba48d";
-const metal = "#101f20";
-const dark = "#080f12";
+const white = "#ffffff";
+const edge = "#aaaaaa";
+const metal = "#111111";
+const dark = "#000000";
 
 function line(points, color, width = 1) {
   ctx.beginPath();
@@ -42,28 +42,28 @@ const right = [1, 0.36],
 const width = 201,
   depth = 118;
 function lid() {
-  box(0, 0, width, depth, "#142c29", mint);
+  box(0, 0, width, depth, "#181818", white);
   for (let i = 2; i < width; i += 3)
     line(
       [
         [i, 1],
         [i, depth - 1],
       ],
-      "#23463d",
+      "#424242",
       0.65,
     );
-  box(8, 7, 185, 104, "#112523", edge);
+  box(8, 7, 185, 104, "#070707", edge);
   for (let row = 0; row < 16; row++) {
     for (let col = 0; col < 28; col++) {
       dot(
         21 + col * 5.9,
         17 + row * 5.5,
         1.05,
-        (col + row) % 3 === 0 ? "#417261" : "#315345",
+        (col + row) % 3 === 0 ? "#737373" : "#444444",
       );
     }
   }
-  for (const x of [4, 197]) for (const y of [4, 114]) dot(x, y, 1.25, mint);
+  for (const x of [4, 197]) for (const y of [4, 114]) dot(x, y, 1.25, white);
 }
 function side() {
   box(0, 0, depth, 40, dark, edge);
@@ -73,14 +73,14 @@ function side() {
         [x, 4],
         [x, 36],
       ],
-      "#28403d",
+      "#313131",
       0.7,
     );
-  for (let x = 15; x < 96; x += 6) box(x, 10, 2.4, 20, "#467c69");
+  for (let x = 15; x < 96; x += 6) box(x, 10, 2.4, 20, "#888888");
   for (const x of [6, 112]) for (const y of [6, 34]) dot(x, y, 1, edge);
 }
 function front(unit) {
-  box(0, 0, width, 40, metal, mint);
+  box(0, 0, width, 40, metal, white);
   box(4, 4, 193, 32, dark, edge);
   for (const x of [9, 192]) {
     dot(x, 10, 1.6, edge);
@@ -88,9 +88,9 @@ function front(unit) {
   }
   for (let slot = 0; slot < 4; slot++) {
     const x = 16 + slot * 32;
-    box(x, 8, 29, 24, "#172a29", edge);
-    box(x + 3, 11, 23, 8, "#060d0e");
-    for (let i = 0; i < 6; i++) box(x + 5 + i * 3.35, 12, 1, 6, "#477668");
+    box(x, 8, 29, 24, "#171717", edge);
+    box(x + 3, 11, 23, 8, "#000000");
+    for (let i = 0; i < 6; i++) box(x + 5 + i * 3.35, 12, 1, 6, "#707070");
     line(
       [
         [x + 4, 26],
@@ -99,23 +99,23 @@ function front(unit) {
       edge,
       2,
     );
-    box(x + 4, 21, 4, 2, slot === unit ? mint : "#396453");
+    box(x + 4, 21, 4, 2, slot === unit ? white : "#505050");
   }
   for (let i = 0; i < 3; i++) {
-    ctx.shadowColor = mint;
+    ctx.shadowColor = white;
     ctx.shadowBlur = i === unit ? 12 : 4;
-    dot(151 + 8 * i, 14, 2, i === unit ? "#e2fff0" : mint);
+    dot(151 + 8 * i, 14, 2, i === unit ? "#ffffff" : white);
     ctx.shadowBlur = 0;
-    dot(151 + 8 * i, 24, 1.6, "#4b7161");
+    dot(151 + 8 * i, 24, 1.6, "#676767");
   }
-  dot(181, 20, 6, mint);
+  dot(181, 20, 6, white);
   dot(181, 20, 4, dark);
   line(
     [
       [181, 14],
       [181, 19],
     ],
-    mint,
+    white,
     1.7,
   );
 }
@@ -129,7 +129,7 @@ for (let i = 0; i < 5; i++) {
       [66, y + 27],
       [8, y + 59],
     ],
-    "#315149",
+    "#484848",
     1,
   );
   dot(8, y + 59, 2, edge);
@@ -140,7 +140,7 @@ for (let i = 0; i < 5; i++) {
       [447, y - 25],
       [502, y - 5],
     ],
-    "#315149",
+    "#484848",
   );
   dot(502, y - 5, 2, edge);
 }
